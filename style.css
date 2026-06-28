@@ -1,0 +1,140 @@
+/* --- Core Styles & Background --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Consolas', 'Courier New', Courier, monospace, sans-serif;
+}
+
+body {
+    background-color: #06040a;
+    color: #e2d9f3;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+    position: relative;
+}
+
+.portal-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+/* --- Terminal Card Style --- */
+.login-container {
+    background: rgba(15, 10, 26, 0.9);
+    padding: 2.5rem 2rem;
+    border-radius: 12px;
+    border: 1px solid #7b2cbf;
+    box-shadow: 0 0 30px rgba(123, 44, 191, 0.25);
+    text-align: center;
+    backdrop-filter: blur(12px);
+    width: 90%;
+    max-width: 460px;
+    z-index: 100;
+}
+
+.terminal-header {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 1.2rem;
+}
+.dot { width: 10px; height: 10px; border-radius: 50%; }
+.red { background: #ff5f56; }
+.yellow { background: #ffbd2e; }
+.green { background: #27c93f; }
+
+.welcome-heading { font-size: 0.9rem; letter-spacing: 4px; color: #9d66ff; opacity: 0.8; }
+.brand-name { font-size: 1.8rem; color: #fff; letter-spacing: 2px; line-height: 1.3; margin-top: 5px; }
+.separator { height: 1px; background: linear-gradient(90deg, transparent, #7b2cbf, transparent); margin: 1.5rem 0; }
+.security-prompt { font-size: 0.8rem; color: #6c5a89; text-transform: uppercase; }
+.question-text { font-size: 1.1rem; color: #ffb74d; margin: 0.5rem 0 1.5rem 0; }
+
+/* --- Stage 2 Specifics --- */
+.warning-title {
+    color: #ff5555;
+    font-size: 1.4rem;
+    letter-spacing: 1px;
+}
+.suspicious-text {
+    font-family: sans-serif;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    color: #e2d9f3;
+    margin-top: 10px;
+}
+.hint-text {
+    font-family: sans-serif;
+    font-size: 0.8rem;
+    color: #8a7aab;
+    margin-top: 15px;
+    font-style: italic;
+}
+
+/* --- Form Elements --- */
+.input-group { display: flex; flex-direction: column; gap: 12px; }
+input {
+    background: #0f091c;
+    border: 1px solid #5a379c;
+    padding: 14px;
+    border-radius: 6px;
+    color: #fff;
+    text-align: center;
+    outline: none;
+    font-size: 1rem;
+}
+input:focus { border-color: #a87ffb; box-shadow: 0 0 15px rgba(168, 127, 251, 0.3); }
+button {
+    background: linear-gradient(135deg, #5a189a, #7b2cbf);
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+}
+button:hover { transform: translateY(-2px); box-shadow: 0 5px 20px rgba(123, 44, 191, 0.6); }
+.error-msg { color: #ff5555; margin-top: 12px; font-size: 0.85rem; min-height: 18px; }
+.hidden { display: none !important; }
+
+/* --- Birthday Main Frame --- */
+.main-content { text-align: center; width: 100%; max-width: 700px; z-index: 10; }
+#fireworksCanvas { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 1; }
+.glow-text { font-size: 2.5rem; color: #fff; line-height: 1.3; text-shadow: 0 0 15px #9d66ff, 0 0 30px #ffb74d; animation: pulseGlow 1.5s infinite alternate; }
+.fade-in-text { color: #c3b4df; font-size: 1.1rem; margin-top: 15px; font-family: sans-serif; }
+
+/* --- Gift Box Box Elements --- */
+.gift-wrapper { position: relative; margin: 3rem auto 1.5rem; width: 140px; height: 140px; }
+.gift-box { position: relative; width: 120px; height: 120px; background: linear-gradient(135deg, #7b2cbf, #5a189a); border-radius: 8px; margin: 0 auto; animation: bounceShake 2.5s infinite ease-in-out; }
+.gift-lid { position: absolute; width: 132px; height: 25px; background: #9d66ff; top: -20px; left: -6px; border-radius: 4px; z-index: 2; transition: all 0.5s ease; }
+.gift-ribbon { position: absolute; width: 24px; height: 120px; background: #ffb74d; left: 48px; top: 0; }
+.gift-ribbon::before, .gift-ribbon::after { content: ''; position: absolute; width: 50px; height: 30px; border: 6px solid #ffb74d; border-radius: 50%; top: -45px; }
+.gift-ribbon::before { left: -20px; transform: rotate(-15deg); }
+.gift-ribbon::after { left: 6px; transform: rotate(15deg); }
+.gift-hint { margin-top: 20px; font-size: 0.9rem; color: #ffb74d; text-transform: uppercase; animation: blink 1.2s infinite; }
+
+.gift-box.opened .gift-lid { transform: translateY(-120px) rotate(-45deg) scale(0.5); opacity: 0; }
+.gift-box.opened { animation: popOut 0.3s forwards; }
+
+.surprise-message { background: rgba(15, 8, 28, 0.95); border: 2px solid #ffb74d; padding: 30px; border-radius: 12px; margin-top: 20px; }
+.surprise-message h2 { color: #ffb74d; margin-bottom: 12px; }
+.surprise-message p { font-family: sans-serif; line-height: 1.6; }
+
+/* --- Balloons Layer --- */
+.balloon-container { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 5; }
+.balloon { position: absolute; bottom: -150px; width: 75px; height: 95px; border-radius: 50%; animation: floatUp linear infinite; }
+.balloon::after { content: ""; position: absolute; bottom: -45px; left: 37px; width: 1px; height: 45px; background: rgba(255, 255, 255, 0.25); }
+
+/* --- Animations Engine Keyframes --- */
+@keyframes floatUp { 0% { transform: translateY(0); opacity: 0.8; } 100% { transform: translateY(-115vh); opacity: 0; } }
+@keyframes pulseGlow { from { text-shadow: 0 0 15px #9d66ff, 0 0 25px #ea80fc; } to { text-shadow: 0 0 30px #ffb74d, 0 0 50px #7b2cbf; } }
+@keyframes bounceShake { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+@keyframes popOut { 100% { transform: scale(0); opacity: 0; } }
+@keyframes blink { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }

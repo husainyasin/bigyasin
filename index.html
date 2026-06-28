@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Big Yasin's Coding World</title>
+    <style>
+        /* --- CORE STYLES & OBSIDIAN THEME --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Consolas', 'Courier New', Courier, monospace, sans-serif;
+        }
+
+        body {
+            background-color: #06040a;
+            color: #e2d9f3;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-y: auto; /* Fixed: allows vertical scrolling on mobile */
+            position: relative;
+            padding: 20px 0;   /* Adds breathing room at top and bottom */
+        }
+
+        .portal-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            z-index: 10;
+            padding: 10px; /* Prevents edge crowding on tiny phone screens */
+        }
+
+        /* --- TERMINAL INTERFACE --- */
+        .login-container {
+            background: rgba(15, 10, 26, 0.95);
+            padding: 2rem 1.5rem; /* Balanced for phone layouts */
+            border-radius: 12px;
+            border: 1px solid #7b2cbf;
+            box-shadow: 0 0 30px rgba(123, 44, 191, 0.3);
+            text-align: center;
+            backdrop-filter: blur(12px);
+            width: 100%;
+            max-width: 440px;
+            transition: all 0.3s ease;
+            margin: auto;
+        }
+
+        .terminal-header {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 1.2rem;
+        }
+        .dot { width: 10px; height: 10px; border-radius: 50%; }
+        .red { background: #ff5f56; }
+        .yellow { background: #ffbd2e; }
+        .green { background: #27c93f; }
+
+        .welcome-heading { font-size: 0.9rem; letter-spacing: 4px; color: #9d66ff; opacity: 0.8; }
+        .brand-name { font-size: 1.8rem; color: #fff; letter-spacing: 2px; line-height: 1.3; margin-top: 5px; }
+        .separator { height: 1px; background: linear-gradient(90deg, transparent, #7b2cbf, transparent); margin: 1.5rem 0; }
+        .security-prompt { font-size: 0.8rem; color: #6c5a89; text-transform: uppercase; }
+        .question-text { font-size: 1.1rem; color: #ffb74d; margin: 0.5rem 0 1.5rem 0; }
+
+        .warning-title { color: #ff5555; font-size: 1.4rem; letter-spacing: 1px; }
+        .suspicious-text { font-family: sans-serif; font-size: 0.95rem; line-height: 1.4; color: #e2d9f3; margin-top: 10px; }
+        .hint-text { font-family: sans-serif; font-size: 0.8rem; color: #8a7aab; margin-top: 15px; font-style: italic; }
+
+        /* --- INPUTS & CONTROLS --- */
+        .input-group { display: flex; flex-direction: column; gap: 12px; }
+        input {
+            background: #0f091c;
+            border: 1px solid #5a379c;
+            padding: 14px;
+            border-radius: 6px;
+            color: #fff;
+            text-align: center;
+            outline: none;
+            font-size: 1rem;
+            width: 100%;
+        }
+        input:focus { border-color: #a87ffb; box-shadow: 0 0 15px rgba(168, 127, 251, 0.3); }
+        button {
+            background: linear-gradient(135deg, #5a189a, #7b2cbf);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            width: 100%;
+        }
+        button:hover { transform: translateY(-2px); box-shadow: 0 5px 20px rgba(123, 44, 191, 0.6); }
+        .error-msg { color: #ff5555; margin-top: 12px; font-size: 0.85rem; min-height: 18px; }
+        .hidden { display: none !important; }
+
+        /* --- MAIN BIRTHDAY CONTAINER --- */
+        .main-content { text-align: center; width: 100%; max-width: 700px; z-index: 20; padding: 10px; }
+        .glow-text { font-size: 2.2rem; color: #fff; line-height: 1.3; text-shadow: 0 0 15px #9d66ff, 0 0 30px #ffb74d; }
+        .fade-in-text { color: #c3b4df; font-size: 1.05rem; margin-top: 15px; font-family: sans-serif; }
+
+        /* --- GIFT BOX ANIMATION STRUCTURE --- */
+        .gift-wrapper { position: relative; margin: 2.5rem auto 1.5rem; width: 140px; height: 140px; }
+        .gift-box { position: relative; width: 120px; height: 120px; background: linear-gradient(135deg, #7b2cbf, #5a189a); border-radius: 8px; margin: 0 auto; cursor: pointer; }
+        .gift-lid { position: absolute; width: 132px; height: 25px; background: #9d66ff; top: -20px; left: -6px; border-radius: 4px; z-index: 2; transition: all 0.5s ease; }
+        .gift-ribbon { position: absolute; width: 24px; height: 120px; background: #ffb74d; left: 48px; top: 0; }
+        .gift-ribbon::before, .gift-ribbon::after { content: ''; position: absolute; width: 50px; height: 30px; border: 6px solid #ffb74d; border-radius: 50%; top: -45px; }
+        .gift-ribbon::before { left: -20px; transform: rotate(-15deg); }
+        .gift-ribbon::after { left: 6px; transform: rotate(15deg); }
+        .gift-hint { margin-top: 20px; font-size: 0.85rem; color: #ffb74d; text-transform: uppercase; animation: blink 1.2s infinite; }
+
+        .gift-box.opened .gift-lid { transform: translateY(-120px) rotate(-45deg) scale(0.5); opacity: 0; }
+        .gift-box.opened { transform: scale(0); opacity: 0; transition: all 0.3s ease; }
+
+        /* --- SURPRISE MESSAGE PANELS --- */
+        .surprise-message { background: rgba(15, 8, 28, 0.95); border: 2px solid #ffb74d; padding: 25px 20px; border-radius: 12px; margin-top: 20px; box-shadow: 0 0 20px rgba(255,183,77,0.2); }
+        .surprise-message h2 { color: #ffb74d; margin-bottom: 12px; font-size: 1.3rem; }
+        .surprise-message p { font-family: sans-serif; line-height: 1.6; }
+
+        /* --- BALLOONS & CELEBRATION BACKGROUND --- */
+        .balloon-container { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 5; }
+        .balloon { position: absolute; bottom: -150px; width: 65px; height: 85px; border-radius: 50%; opacity: 0.8; }
+        .balloon::after { content: ""; position: absolute; bottom: -45px; left: 32px; width: 1px; height: 45px; background: rgba(255, 255, 255, 0.25); }
+
+        #fireworksCanvas { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 2; }
+        @keyframes blink { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
+    </style>
+
+        
+</head>
+<body>
+
+    <canvas id="fireworksCanvas" class="hidden"></canvas>
+    <div id="balloonContainer" class="balloon-container hidden"></div>
+
+    <div class="portal-wrapper">
+        
+        <div class="login-container" id="stage1">
+            <div class="terminal-header">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+            </div>
+            <h1 class="welcome-heading">WELCOME TO</h1>
+            <h2 class="brand-name">BIG YASIN'S<br>CODING WORLD</h2>
+            <div class="separator"></div>
+            <p class="security-prompt">Execute security check to grant access:</p>
+            <p class="question-text">What is your favorite color eiman?</p>
+            <div class="input-group">
+                <input type="password" id="colorInput" placeholder="Enter color response...">
+                <button onclick="handleStage1()">Decrypt & Progress</button>
+            </div>
+            <p id="errorStage1" class="error-msg"></p>
+        </div>
+
+        <div class="login-container hidden" id="stage2">
+            <div class="terminal-header">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+            </div>
+            <h2 class="warning-title">⚠️ SYSTEM ALERT ⚠️</h2>
+            <p class="suspicious-text">Wait... I'm still suspicious that you aren't the one I actually want to wish! 😈</p>
+            <div class="separator"></div>
+            <p class="question-text">Wait u bookworm not so fast. What is something that you often accuse me of? (which may be true...)</p>
+            <div class="input-group">
+                <input type="text" id="accusationInput" placeholder="Enter accusation...">
+                <button onclick="handleStage2()">Verify Identity</button>
+            </div>
+            <p class="hint-text">Hint: Sounds like silently following someone around online or in the dark... 👀</p>
+            <p id="errorStage2" class="error-msg"></p>
+        </div>
+
+        <div class="main-content hidden" id="mainContent">
+            <div class="welcome-box">
+                <h1 class="glow-text">BIG YASIN WISHES YOU A HAPPY BIRTHDAY!</h1>
+                <p class="fade-in-text">May all your dreams come true, your bookshelf never run out of stories, and you get to read every book on your wishlist. Wishing you a year full of happiness and beautiful new chapters. Happy Birthday! 🖤📚</p>
+                
+                <div class="gift-wrapper">
+                    <div class="gift-box" id="giftBox" onclick="openGift()">
+                        <div class="gift-lid"></div>
+                        <div class="gift-ribbon"></div>
+                        <div class="gift-body"></div>
+                    </div>
+                    <p class="gift-hint" id="giftHint">Initialize Surprise Matrix (Click Box)</p>
+                </div>
+
+                <div class="surprise-message hidden" id="surpriseMessage">
+                    <h2>🎁 ACCESS GRANTED: CELEBRATION MODE 🎁</h2>
+                    <p>Happy Birthday to the girl who likes to read the stories others hesitate to open, finding beauty in the shadows and meaning in every page. May life write you a chapter that's just as unforgettable as your favorite books—only with a much happier ending. 🖤📚</p>
+                    
+                    <div class="separator" style="margin: 1.2rem 0;"></div>
+                    
+                    <p style="color: #ff5555; font-weight: bold; font-family: sans-serif; font-size: 1.05rem; line-height: 1.5;">
+                        ⚠️ Birthday Warning: Lock your bookshelf tonight... I might come and steal a few books from your TBR. Happy Birthday! 🖤📚😂
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function handleStage1() {
+            const val = document.getElementById("colorInput").value.trim().toLowerCase();
+            const err = document.getElementById("errorStage1");
+            if (val === "purple") {
+                err.textContent = "";
+                document.getElementById("stage1").classList.add("hidden");
+                document.getElementById("stage2").classList.remove("hidden");
+            } else {
+                err.textContent = val === "" ? "Please enter an answer." : "Access Denied. Wrong parameter.";
+            }
+        }
+
+        function handleStage2() {
+            const val = document.getElementById("accusationInput").value.trim().toLowerCase();
+            const err = document.getElementById("errorStage2");
+            if (val === "stalking") {
+                err.textContent = "";
+                document.getElementById("stage2").classList.add("hidden");
+                
+                // Unveil Main Layout Structure Elements
+                document.getElementById("mainContent").classList.remove("hidden");
+                document.getElementById("balloonContainer").classList.remove("hidden");
+                
+                const canvas = document.getElementById("fireworksCanvas");
+                canvas.classList.remove("hidden");
+                
+                // Initialize Animation Sequences
+                initFireworks();
+                startBalloons();
+            } else {
+                err.textContent = val === "" ? "Answer required to lift lock." : "Wrong! Nice try, imposter.";
+            }
+        }
+
+        function openGift() {
+            document.getElementById("giftBox").classList.add("opened");
+            document.getElementById("giftHint").classList.add("hidden");
+            setTimeout(() => {
+                document.getElementById("surpriseMessage").classList.remove("hidden");
+            }, 300);
+        }
+
+        // --- KEYPRESS HANDLERS ---
+        document.getElementById("colorInput").addEventListener("keypress", function(e) { if(e.key === "Enter") handleStage1(); });
+        document.getElementById("accusationInput").addEventListener("keypress", function(e) { if(e.key === "Enter") handleStage2(); });
+
+        /* --- FIREWORKS ENGINE MATRIX --- */
+        let fwCanvas, ctx, fireworks = [], particles = [];
+        
+        function initFireworks() {
+            fwCanvas = document.getElementById('fireworksCanvas');
+            ctx = fwCanvas.getContext('2d');
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+            animate();
+        }
+
+        function resizeCanvas() {
+            fwCanvas.width = window.innerWidth;
+            fwCanvas.height = window.innerHeight;
+        }
+
+        function animate() {
+            ctx.fillStyle = 'rgba(6, 4, 10, 0.2)';
+            ctx.fillRect(0, 0, fwCanvas.width, fwCanvas.height);
+
+            if (Math.random() < 0.08) {
+                fireworks.push({
+                    x: Math.random() * fwCanvas.width,
+                    y: fwCanvas.height,
+                    ty: Math.random() * (fwCanvas.height * 0.6),
+                    color: ['#9d66ff', '#ffb74d', '#ea80fc'][Math.floor(Math.random() * 3)],
+                    speed: Math.random() * 4 + 7
+                });
+            }
+
+            fireworks.forEach((fw, i) => {
+                fw.y -= fw.speed;
+                ctx.fillStyle = fw.color;
+                ctx.fillRect(fw.x, fw.y, 3, 3);
+                
+                if (fw.y <= fw.ty) {
+                    for (let j = 0; j < 40; j++) {
+                        particles.push({
+                            x: fw.x, y: fw.y,
+                            vx: Math.random() * 6 - 3, vy: Math.random() * 6 - 3,
+                            alpha: 1, color: fw.color
+                        });
+                    }
+                    fireworks.splice(i, 1);
+                }
+            });
+
+            particles.forEach((p, i) => {
+                p.x += p.vx; p.y += p.vy; p.vy += 0.05; p.alpha -= 0.02;
+                if (p.alpha <= 0) { particles.splice(i, 1); return; }
+                ctx.save();
+                ctx.globalAlpha = p.alpha;
+                ctx.fillStyle = p.color;
+                ctx.fillRect(p.x, p.y, 2, 2);
+                ctx.restore();
+            });
+
+            requestAnimationFrame(animate);
+        }
+
+        /* --- BALLOON SPAWNING AND FLOAT GENERATOR --- */
+        function startBalloons() {
+            const container = document.getElementById("balloonContainer");
+            const colors = ['#9d66ff', '#854ee3', '#ffb74d', '#ff9800'];
+            setInterval(() => {
+                const b = document.createElement('div');
+                b.classList.add('balloon');
+                b.style.left = Math.random() * 90 + 'vw';
+                b.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                container.appendChild(b);
+                
+                let pos = 0;
+                let speed = Math.random() * 2 + 2;
+                function float() {
+                    pos += speed;
+                    b.style.transform = `translateY(-${pos}px)`;
+                    if (pos < window.innerHeight + 200) {
+                        requestAnimationFrame(float);
+                    } else {
+                        b.remove();
+                    }
+                }
+                float();
+            }, 1200);
+        }
+    </script>
+</body>
+</html>
+    
